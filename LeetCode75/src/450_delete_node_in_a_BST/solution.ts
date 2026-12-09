@@ -21,16 +21,11 @@ function deleteNode(root: TreeNode | null, key: number): TreeNode | null {
     }
     return root
 };
-
-function findMin(node: TreeNode | null): number {
-    let minValue = node.val
-    while (node != null) {
-        if (node.val > minValue) {
-            minValue = node.val
-        }
-        node = node.left
+function findMin(node: TreeNode): number {
+    while (node.left !== null) {
+        node = node.left;
     }
-    return minValue;
+    return node.val;
 }
 
 
